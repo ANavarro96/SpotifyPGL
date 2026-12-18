@@ -7,7 +7,9 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import com.cifpcesar.spotifypgl.R
+import com.cifpcesar.spotifypgl.model.Cancion
 import com.cifpcesar.spotifypgl.navigation.Ruta
+import com.cifpcesar.spotifypgl.repository.CancionRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -24,13 +26,18 @@ data class PlayerUiState(
     val abrirDialogo: Boolean = false,
     val titulo: String = "Ojalá creer en algo",
     val artista: String = "Tenso",
-    val mensaje: String? = null
+    val mensaje: String? = null,
+    // TODO: Aquí os dejo algunos de los atributos que tenéis que usar (TENDRÉIS QUE AÑADIR MÁS)
+    val listaCanciones: List<Cancion> = emptyList()
 )
 
 class PlayerViewModel : ViewModel() {
 
     private val _uiState = MutableStateFlow(PlayerUiState())
     val uiState: StateFlow<PlayerUiState> = _uiState.asStateFlow()
+
+    // El repo de las canciones
+    private val repositorioCanciones = CancionRepository()
 
     // Instancia única del reproductor ExoPlayer
     private var exoPlayer: ExoPlayer? = null
@@ -180,4 +187,54 @@ class PlayerViewModel : ViewModel() {
         super.onCleared()
         liberarRecursos()
     }
+
+
+
+    /**
+     * TODO PARA CLASE POR LOS ALUMNOS:
+     * Carga la lista de canciones desde el repositorio.
+     */
+    fun cargarCanciones() {
+        // TODO
+        // 1. Obtener todas las canciones del repo
+        // 2. Actualizar el _uiState con la lista y la canción actual por defecto
+    }
+
+    /**
+     * TODO
+     * Cargar y reproducir una canción específica recibida del repositorio.
+     */
+    fun reproducirCancion(context: Context, cancion: Cancion) {
+        // TODO:
+        // 1. Crear la URI del audio
+        // 2. Crear MediaItem
+        // 3. Asignar y preparar
+        // 4. Iniciar reproducción
+        // 5. Actualizar el estado con el título, artista y cancionActual
+    }
+
+    /**
+     * PENDIENTE PARA HACER EN CLASE POR LOS ALUMNOS:
+     * Cabecera de la función para pasar a la siguiente canción del repositorio.
+     */
+    fun siguienteCancion(context: Context) {
+        // TODO
+        // 1. Calcular el siguiente índice
+        // 2. Obtener la canción siguiente de listaCanciones
+        // 3. Llamar a reproducirCancion(context, siguienteCancion)
+        cambiarMensaje("Siguiente canción (Pendiente de implementar en clase)")
+    }
+
+    /**
+     * PENDIENTE PARA HACER EN CLASE POR LOS ALUMNOS:
+     * Cabecera de la función para volver a la canción anterior del repositorio.
+     */
+    fun anteriorCancion(context: Context) {
+        // TODO (Alumnos 2º DAM):
+        // 1. Calcular el índice anterior
+        // 2. Obtener la canción anterior de listaCanciones
+        // 3. Llamar a reproducirCancion(context, cancionAnterior)
+        cambiarMensaje("Canción anterior (Pendiente de implementar en clase)")
+    }
+
 }

@@ -33,9 +33,9 @@ import com.cifpcesar.spotifypgl.ui.components.BottomBar
 import com.cifpcesar.spotifypgl.ui.components.Dialogo
 import com.cifpcesar.spotifypgl.ui.components.NavigationRail
 import com.cifpcesar.spotifypgl.ui.components.TopBar
-import com.cifpcesar.spotifypgl.ui.screens.HomeScreen
-import com.cifpcesar.spotifypgl.ui.screens.PlayerScreen
-import com.cifpcesar.spotifypgl.ui.screens.SettingsScreen
+import com.cifpcesar.spotifypgl.ui.screens.PantallaHome
+import com.cifpcesar.spotifypgl.ui.screens.PantallaReproductor
+import com.cifpcesar.spotifypgl.ui.screens.PantallaAjustes
 import com.cifpcesar.spotifypgl.viewmodel.PlayerViewModel
 
 /**
@@ -148,14 +148,14 @@ fun Spotify(
             // Contenido de la pantalla seleccionada
             Box(modifier = Modifier.weight(1f)) {
                 when (uiState.pantallaActual) {
-                    Ruta.Home -> HomeScreen(
+                    Ruta.Home -> PantallaHome(
                         isPlaying = uiState.isPlaying,
                         trackTitle = uiState.titulo,
                         artistName = uiState.artista,
                         onNavigateToPlayer = { viewModel.navegar(Ruta.Player) },
                         onTogglePlayPause = { viewModel.pausar() }
                     )
-                    Ruta.Player -> PlayerScreen(
+                    Ruta.Player -> PantallaReproductor(
                         isPlaying = uiState.isPlaying,
                         volume = uiState.volume,
                         trackTitle = uiState.titulo,
@@ -166,9 +166,11 @@ fun Spotify(
                             viewModel.pausePlayback()
                             viewModel.restartPlayback()
                         },
-                        onVolumeChange = { newVolume -> viewModel.setVolume(newVolume) }
+                        onVolumeChange = { newVolume -> viewModel.setVolume(newVolume) },
+                        onNextTrack = { viewModel.siguienteCancion(context) },
+                        onPreviousTrack = { viewModel.anteriorCancion(context) }
                     )
-                    Ruta.Settings -> SettingsScreen(
+                    Ruta.Settings -> PantallaAjustes(
                         isLooping = uiState.isLooping,
                         onLoopingChange = { enabled -> viewModel.toggleLooping(enabled) }
                     )

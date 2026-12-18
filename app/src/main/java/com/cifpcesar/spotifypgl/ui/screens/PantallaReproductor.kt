@@ -1,8 +1,7 @@
 package com.cifpcesar.spotifypgl.ui.screens
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,15 +13,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material.icons.filled.SkipNext
+import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.VolumeDown
 import androidx.compose.material.icons.filled.VolumeMute
@@ -33,6 +32,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedIconButton
@@ -41,11 +41,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.cifpcesar.spotifypgl.R
 import com.cifpcesar.spotifypgl.ui.theme.SpotifyPGLTheme
 import kotlin.math.roundToInt
 
@@ -53,14 +54,14 @@ import kotlin.math.roundToInt
  * Pantalla del Reproductor de Audio.
  * 
  * Incluye:
- * - Portada del álbum/canción.
+ * - Portada de la canción (R.drawable.tenso).
  * - Título y Artista.
  * - Estado de reproducción (En reproducción / Pausado).
- * - Controles de reproducción: play, pause, seekTo(0) y stop.
+ * - Controles de reproducción: anterior, reiniciar, play/pause, detener y siguiente.
  * - Slider de control de volumen.
  */
 @Composable
-fun PlayerScreen(
+fun PantallaReproductor(
     isPlaying: Boolean,
     volume: Float,
     trackTitle: String,
@@ -69,6 +70,8 @@ fun PlayerScreen(
     onRestartPlayback: () -> Unit,
     onStopPlayback: () -> Unit,
     onVolumeChange: (Float) -> Unit,
+    onNextTrack: () -> Unit = {},
+    onPreviousTrack: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -79,7 +82,6 @@ fun PlayerScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceBetween
     ) {
-        // Portada decorativa con gradiente estilizado
         Card(
             modifier = Modifier
                 .fillMaxWidth(0.85f)
@@ -87,34 +89,12 @@ fun PlayerScreen(
             shape = RoundedCornerShape(28.dp),
             elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(
-                        Brush.linearGradient(
-                            colors = listOf(
-                                MaterialTheme.colorScheme.primary,
-                                MaterialTheme.colorScheme.tertiary
-                            )
-                        )
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(100.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.25f)),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.GraphicEq,
-                        contentDescription = "Portada",
-                        modifier = Modifier.size(60.dp),
-                        tint = MaterialTheme.colorScheme.onPrimary
-                    )
-                }
-            }
+            Image(
+                painter = painterResource(id = R.drawable.tenso),
+                contentDescription = "Portada de la canción",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
         }
 
         Spacer(modifier = Modifier.height(24.dp))
@@ -164,29 +144,38 @@ fun PlayerScreen(
             )
         }
 
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(24.dp))
 
-        // Controles de Reproducción
+        // Controles de Reproducción (con botones de Canción Anterior y Siguiente)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Volver al comienzo (seekTo(0))
-            OutlinedIconButton(
-                onClick = onRestartPlayback,
-                modifier = Modifier.size(56.dp)
-            ) {
+            // Canción anterior (Pendiente de implementar en clase)
+            IconButton(onClick = onPreviousTrack) {
                 Icon(
-                    imageVector = Icons.Default.Replay,
-                    contentDescription = "Volver al comienzo (seekTo(0))"
+                    imageVector = Icons.Default.SkipPrevious,
+                    contentDescription = "Canción anterior",
+                    modifier = Modifier.size(36.dp)
                 )
             }
 
-            // Botón principal de Reproducir / Pausar (play() / pause())
+            // Volver al comienzo (seekTo(0))
+            OutlinedIconButton(
+                onClick = onRestartPlayback,
+                modifier = Modifier.size(48.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Replay,
+                    contentDescription = "Volver al comienzo"
+                )
+            }
+
+            // Botón principal de Reproducir / Pausar
             FilledIconButton(
                 onClick = onTogglePlayPause,
-                modifier = Modifier.size(72.dp),
+                modifier = Modifier.size(64.dp),
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.primary
                 )
@@ -201,16 +190,25 @@ fun PlayerScreen(
             // Detener reproducción
             OutlinedIconButton(
                 onClick = onStopPlayback,
-                modifier = Modifier.size(56.dp)
+                modifier = Modifier.size(48.dp)
             ) {
                 Icon(
                     imageVector = Icons.Default.Stop,
                     contentDescription = "Detener"
                 )
             }
+
+            // Canción siguiente (Pendiente de implementar en clase)
+            IconButton(onClick = onNextTrack) {
+                Icon(
+                    imageVector = Icons.Default.SkipNext,
+                    contentDescription = "Siguiente canción",
+                    modifier = Modifier.size(36.dp)
+                )
+            }
         }
 
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(24.dp))
 
         // Control de Volumen con Slider
         Card(
@@ -268,17 +266,19 @@ fun PlayerScreen(
 
 @Preview(showBackground = true)
 @Composable
-fun PlayerScreenPreview() {
+fun PantallaReproductorPreview() {
     SpotifyPGLTheme {
-        PlayerScreen(
+        PantallaReproductor(
             isPlaying = true,
             volume = 0.75f,
-            trackTitle = "Cancion",
-            artistName = "Artista",
+            trackTitle = "Ojalá creer en algo",
+            artistName = "Tenso",
             onTogglePlayPause = {},
             onRestartPlayback = {},
             onStopPlayback = {},
-            onVolumeChange = {}
+            onVolumeChange = {},
+            onNextTrack = {},
+            onPreviousTrack = {}
         )
     }
 }

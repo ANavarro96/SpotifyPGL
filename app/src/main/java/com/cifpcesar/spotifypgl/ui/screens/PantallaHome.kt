@@ -17,12 +17,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Widgets
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -46,7 +44,7 @@ import com.cifpcesar.spotifypgl.ui.theme.SpotifyPGLTheme
  * Muestra la bienvenida a la aplicación y da acceso rápido al reproductor.
  */
 @Composable
-fun HomeScreen(
+fun PantallaHome(
     isPlaying: Boolean,
     trackTitle: String,
     artistName: String,
@@ -160,9 +158,9 @@ fun HomeScreen(
 
 @Preview(showBackground = true)
 @Composable
-fun HomeScreenPreview() {
+fun PantallaHomePreview() {
     SpotifyPGLTheme {
-        HomeScreen(
+        PantallaHome(
             isPlaying = true,
             trackTitle = "Audio Demo SoundLab",
             artistName = "SoundLab DAM Studio",
